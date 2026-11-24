@@ -12,21 +12,27 @@ class Tree {
     // constructor
     constructor() {
         this.root = null;
+        this.array = [];
+    }    
+
+    // sorted array
+    sortedArray(arr) {
+      // remove duplicate and sorted the array
+      return [...new Set(arr)].sort((a,b) => a - b);
+            
     }
     
     // method build tree
-    buildTree(arr, start = arr[0], end = arr.length - 1) {
-        // edge cases
-        if (start > end) return null;
+    buildTree(arr, start = 0, end = arr.length - 1) {
+      // call the sorted array
+      this.array = this.sortedArray(arr);
+      // edge cases
+      if (start > end) return null;
+    }
+    
+    buildTreeRecursive(arr){
 
-        let mid = Math.floor(start + (end - start) / 2);
-        this.root = new Node(arr[mid]);
-
-        this.root.left = this.buildTree(arr, start, mid - 1);
-        this.root.right = this.buildTree(arr, mid + 1, end);
-
-        return this.root;   
     }
 }
 
-// arr example [1,1,2,3,4,5], [2,1,3,4,1,5]
+// ex: [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]
