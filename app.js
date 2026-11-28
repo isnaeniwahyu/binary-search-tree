@@ -1,4 +1,5 @@
 import { prettyPrint } from "./prettyPrint.js";
+import Queue from "./queue.js";
 
 class Node {
   constructor(data) {
@@ -158,5 +159,24 @@ export default class Tree {
       console.log(`Removing a value of ${val}...`);      
       // recursion or retrieve from other method
       this.root = this.deleteNode(this.root, val);
+    }
+
+    // levelOrderTraversal
+    levelOrderForEach() {
+      if (!root) return [];
+      const queue = [root]
+      const result = []
+
+      while (queue.length) {
+        let len = queue.length;
+        result.push(queue.map(node =>  node.data));
+
+        while(len--) {
+          let node = queue.shift();
+          if(node.left) queue.push(node.left);
+          if(node.right) queue.push(node.right);
+        }
+      }
+      return result;
     }
 }
