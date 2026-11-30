@@ -81,6 +81,28 @@ export default class Tree {
       }      
     }
 
+    // inOrder
+    inOrderForEach(callback) {
+      // guard case
+      if (typeof callback !== "function"){
+        throw new Error("Need a callback fn");
+      }
+    }
+
+    // preOrder
+    preOrderForEach(callback) {
+      if (typeof callback !== "function") {
+        throw new Error ("Need a callback fn");
+      }
+    }
+
+    // postOrder
+    postOrderForEach(callback) {
+      if (typeof callback !== "function") {
+        throw new Error ("Need a callback fn");
+      }
+    }
+
     // helper function    
     // includes method
     includes(value) {
