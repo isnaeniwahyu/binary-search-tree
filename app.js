@@ -42,6 +42,30 @@ export default class Tree {
       return this.root;
     }
 
+    // Traversal
+    // level order
+    levelOrderForEach(callback) {
+      if (typeof callback !== "function") {
+        throw new Error("Need a callback fn");
+      }
+
+      // if not null
+      const queue = new Queue();
+      queue.enqueue(this.root);
+      
+
+      while(!queue.isEmpty()) {
+        // take first node from front
+        const current = queue.dequeue();
+        
+        // callback on node's value
+        callback(current.data);        
+        
+        if(current.left) queue.enqueue(current.left);
+        if(current.right) queue.enqueue(current.right);
+      }      
+    }
+
     // helper function    
     // includes method
     includes(value) {
@@ -159,24 +183,5 @@ export default class Tree {
       console.log(`Removing a value of ${val}...`);      
       // recursion or retrieve from other method
       this.root = this.deleteNode(this.root, val);
-    }
-
-    // levelOrderTraversal
-    levelOrderForEach() {
-      if (!root) return [];
-      const queue = [root]
-      const result = []
-
-      while (queue.length) {
-        let len = queue.length;
-        result.push(queue.map(node =>  node.data));
-
-        while(len--) {
-          let node = queue.shift();
-          if(node.left) queue.push(node.left);
-          if(node.right) queue.push(node.right);
-        }
-      }
-      return result;
-    }
+    }    
 }

@@ -13,3 +13,6 @@ prettyPrint(tree.root);
 
 tree.deleteItem(4);
 prettyPrint(tree.root);
+
+// order travel
+tree.levelOrderForEach((value) => console.log(value));

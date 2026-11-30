@@ -1,6 +1,7 @@
 export default class Queue {
   constructor() {
     this.items = [];
+    this.head = 0;
   }
 
   // general function
@@ -10,31 +11,27 @@ export default class Queue {
 
   dequeue() {
     // if it's empty return null, if not remove first element.
-    return this.isEmpty() ? null : this.items.shift();
+    if(this.isEmpty()) return null;
+
+    this.item = this.items[this.head];
+    this.items[this.head] = undefined; // delete or remove first Q
+    this.head++;
+    return this.item;    
   }
 
 
   // helper function
   // isEmpty()
   isEmpty() {
-    return this.items.length === 0;
+    return this.head >= this.items.length;
   }
 
   // logs
   getSize() {
-    return this.items.length;
+    return this.items.length - this.head;
   }
 
   print() {
     console.log(this.items.join(" -> "));
   }
 }
-
-const queue = new Queue();
-
-queue.enqueue(1)
-queue.enqueue(2)
-queue.enqueue(3)
-queue.print();
-queue.dequeue();
-queue.print();
