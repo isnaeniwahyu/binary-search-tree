@@ -1,14 +1,15 @@
 import { prettyPrint } from "./prettyPrint.js";
+import Queue from "./queue.js";
 
 class Node {
-  constructor(data = []) {
+  constructor(data) {
     this.data = data;
     this.left = null;
     this.right = null;
   }
 }
 
-class Tree {    
+export default class Tree {  
     // constructor
     constructor() {
         this.root = null;
@@ -33,6 +34,169 @@ class Tree {
     buildTreeRecursive(arr){
 
     }
-}
+    
+    // method build tree recursively
+    buildTreeRecursive(arr, start = 0, end = arr.length - 1) {         
+      // base case
+      if (start > end) return null;
 
-// ex: [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]
+      let mid = Math.floor((start + end) / 2);
+      let root = new Node(arr[mid]);
+
+      root.left = this.buildTreeRecursive(arr, start, mid - 1);
+      root.right = this.buildTreeRecursive(arr, mid + 1, end);
+
+      return root;
+    }
+    
+    // return the recursive bst
+    buildTree(arr){
+      let newArr = this.sortedArray(arr);
+      this.root = this.buildTreeRecursive(newArr, 0, newArr.length -1);
+
+      return this.root;
+    }
+
+    // Traversal
+    // level order
+    levelOrderForEach(callback) {
+      if (typeof callback !== "function") {
+        throw new Error("Need a callback fn");
+      }
+
+      // if not null
+      const queue = new Queue();
+      queue.enqueue(this.root);
+      
+
+      while(!queue.isEmpty()) {
+        // take first node from front
+        const current = queue.dequeue();
+        
+        // callback on node's value
+        callback(current.data);        
+        
+        if(current.left) queue.enqueue(current.left);
+        if(current.right) queue.enqueue(current.right);
+      }      
+    }
+
+    // helper function    
+    // includes method
+    includes(value) {
+      // looping through array and checks the value
+      // base case 
+      let node = this.root
+      if (node === null) return false;
+      
+      while(node) {
+        // base case
+        if(node.data === value) return true;
+        
+        // check if value bigger than the current node
+        if(node.data > value) {
+          node = node.left;
+        } else {
+          node = node.right;
+        }
+      }
+      // if none match
+      return false;
+    }  
+
+    // inserting a new val
+    insert(val) {
+      console.log(`Inserting a new value..${val}`);
+      let currentRoot = this.root;
+
+      // if it's empty bst
+      if(!currentRoot) {
+        return this.root = new Node(val);        
+      }
+
+      // looping through bst
+      while (true) {
+        // base case if it same value
+        if (currentRoot.data === val) return;
+
+        // check left & right
+        if (currentRoot.data > val) {
+          if (currentRoot.left) {
+           currentRoot = currentRoot.left;
+          } else {
+            return currentRoot.left = new Node (val);
+          }
+        } else if (currentRoot.data < val) {
+            if (currentRoot.right) {
+              currentRoot = currentRoot.right;
+            } else {
+              return currentRoot.right = new Node (val);
+            }           
+        }
+      } 
+    }  
+
+    // return minimum value of left subtree
+    min(root) {      
+      // guard
+      if(!root) return null;
+      // base case 1: if no left subtree
+      if(!root.left) {
+        return root.data;
+      } else {
+        // case 2 : if there's a left subtree
+        return this.min(root.left);
+      }     
+    }
+
+    // return maximum value of right subtree
+    max(root) {
+      // guard
+      if(!root) return null;
+      // base case 1: if there's no right subtree
+      if(!root.right) {
+        return root.data;
+      } else {
+        return this.max(root.right);
+      }
+    }
+
+    // delete node recursion
+    deleteNode(root, val) {
+      // empty case
+      if (!root) return null;
+      
+      if(val > root.data) {
+        root.right = this.deleteNode(root.right, val);
+      } else if (val < root.data) {
+        root.left = this.deleteNode(root.left, val);
+      } else {
+        // case if same root.data and val
+        // case 1: if only no child 
+        if(!root.left && !root.right) {
+          return null;
+        }
+
+        // case 2: if only 1 child
+        if(!root.left) {
+          return root.right;
+        } else if (!root.right) {
+          return root.left;
+        }
+        
+
+        // case 3: if got both child
+        root.data =  this.min(root.right);
+        root.right = this.deleteNode(root.right, root.data);
+      }
+      return root;
+    }
+
+    // delete item
+    deleteItem(val) {    
+      // logs 
+      console.log(`Removing a value of ${val}...`);      
+      // recursion or retrieve from other method
+      this.root = this.deleteNode(this.root, val);
+    }    
+}
