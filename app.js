@@ -83,22 +83,30 @@ export default class Tree {
 
     // depth-first traversal
     // inOrder
-    inOrderForEach(callback) {
-      // guard case
+    inOrderForEach(callback, node = this.root) {
+      // guard case for callbacks function
       if (typeof callback !== "function"){
         throw new Error("Need a callback fn");
-
-
       }
+
+      // <left> <root> <right>
+      // base case
+      if (node === null) return;
+      
+      this.inOrderForEach(callback, node.left);
+      callback(node.data);
+      this.inOrderForEach(callback, node.right);
     }
 
     // preOrder
     preOrderForEach(callback, node = this.root) {
-      // guard case
+      // guard case for callbacks function
       if (typeof callback !== "function") {
         throw new Error ("Need a callback fn");
       }
       
+      // <root> <left> <right>    
+      // basecase
       if (node === null) return;
       // print current node.data
       callback(node.data);
@@ -109,10 +117,18 @@ export default class Tree {
     }
 
     // postOrder
-    postOrderForEach(callback) {
+    postOrderForEach(callback, node = this.root) {
+      // guardcase for callbacks function
       if (typeof callback !== "function") {
         throw new Error ("Need a callback fn");
       }
+
+      // <left> <right> <root>
+      // base case
+      if (node === null) return;
+      this.postOrderForEach(callback, node.left);
+      this.postOrderForEach(callback, node.right);
+      callback(node.data);
     }
 
     // helper function    
