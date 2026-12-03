@@ -18,3 +18,7 @@ prettyPrint(tree.root);
 tree.levelOrderForEach((value) => console.log(value));
 console.log('PreOrder');
 tree.preOrderForEach((value) => console.log(value));
+console.log('inOrder');
+tree.inOrderForEach((value) => console.log(value));
+console.log('postOrder');
+tree.postOrderForEach((value) => console.log(value));
