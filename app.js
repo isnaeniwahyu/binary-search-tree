@@ -57,7 +57,7 @@ export default class Tree {
       return this.root;
     }
 
-    // Traversal
+    // Breadth-first Traversal
     // level order
     levelOrderForEach(callback) {
       if (typeof callback !== "function") {
@@ -81,19 +81,31 @@ export default class Tree {
       }      
     }
 
+    // depth-first traversal
     // inOrder
     inOrderForEach(callback) {
       // guard case
       if (typeof callback !== "function"){
         throw new Error("Need a callback fn");
+
+
       }
     }
 
     // preOrder
-    preOrderForEach(callback) {
+    preOrderForEach(callback, node = this.root) {
+      // guard case
       if (typeof callback !== "function") {
         throw new Error ("Need a callback fn");
       }
+      
+      if (node === null) return;
+      // print current node.data
+      callback(node.data);
+
+      // go left first and then right subtree
+      this.preOrderForEach(callback, node.left);
+      this.preOrderForEach(callback, node.right);
     }
 
     // postOrder

@@ -16,3 +16,5 @@ prettyPrint(tree.root);
 
 // order travel
 tree.levelOrderForEach((value) => console.log(value));
+console.log('PreOrder');
+tree.preOrderForEach((value) => console.log(value));
