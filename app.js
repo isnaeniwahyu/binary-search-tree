@@ -136,14 +136,13 @@ export default class Tree {
     includes(value) {
       // looping through array and checks the value
       // base case 
-      let node = this.root
-      if (node === null) return false;
+      let node = this.root      
       
       while(node) {
         // base case
         if(node.data === value) return true;
         
-        // check if value bigger than the current node
+        // check if the data bigger than the value
         if(node.data > value) {
           node = node.left;
         } else {
@@ -152,7 +151,27 @@ export default class Tree {
       }
       // if none match
       return false;
-    }  
+    }
+    
+    // to return and find the value 
+    findNode(value) {
+      // base case
+      let node = this.root;      
+      
+      while(node) {
+        // check if its same
+        if (node.data === value) return node;
+
+        // chek if value is bigger than current node
+        if(value > node.data) {
+          node = node.right;
+        } else {
+          node = node.left
+        }
+      }
+      // return undefined if no value in node
+      return undefined;
+    }
 
     // inserting a new val
     insert(val) {
@@ -249,4 +268,24 @@ export default class Tree {
       // recursion or retrieve from other method
       this.root = this.deleteNode(this.root, val);
     }    
+
+    // height
+    height(value) {
+      let node = this.findNode(value);
+
+      if (node) {
+        return this.findHeight(node)
+      }
+      return undefined;
+    }
+
+    findHeight(node = this.root) {
+      if (node === null) return -1;
+
+      // recursively call into left subtree and right subtree
+      let heightOfLeft = this.findHeight(node.left)
+      let heightOfRight = this.findHeight(node.right);
+      
+      return Math.max(heightOfLeft, heightOfRight) + 1;
+    }
 }

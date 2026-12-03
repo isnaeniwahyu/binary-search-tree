@@ -14,11 +14,13 @@ prettyPrint(tree.root);
 tree.deleteItem(4);
 prettyPrint(tree.root);
 
-// order travel
-tree.levelOrderForEach((value) => console.log(value));
-console.log('PreOrder');
-tree.preOrderForEach((value) => console.log(value));
-console.log('inOrder');
-tree.inOrderForEach((value) => console.log(value));
-console.log('postOrder');
-tree.postOrderForEach((value) => console.log(value));
+console.log(tree.height(7));
+
+// // order travel
+// tree.levelOrderForEach((value) => console.log(value));
+// console.log('PreOrder');
+// tree.preOrderForEach((value) => console.log(value));
+// console.log('inOrder');
+// tree.inOrderForEach((value) => console.log(value));
+// console.log('postOrder');
+// tree.postOrderForEach((value) => console.log(value));
