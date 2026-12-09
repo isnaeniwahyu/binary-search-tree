@@ -14,7 +14,10 @@ prettyPrint(tree.root);
 tree.deleteItem(4);
 prettyPrint(tree.root);
 
-console.log(tree.height(7));
+console.log(tree.height(5));
+console.log(tree.depth(8));
+console.log(tree.depth(5));
+console.log(tree.depth(2));
 
 // // order travel
 // tree.levelOrderForEach((value) => console.log(value));

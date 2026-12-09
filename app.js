@@ -288,4 +288,25 @@ export default class Tree {
       
       return Math.max(heightOfLeft, heightOfRight) + 1;
     }
+
+    // check how depth the given value in the node
+    depth(value) {
+      let node = this.root;
+
+      let distance = 0;
+
+      while (node) {
+        if (value === node.data) return distance;
+
+        // check if value bigger than  current node 
+        if(value > node.data) {
+            node = node.right;
+            distance++;
+        } else {
+            node = node.left;
+            distance++;
+        }
+      }     
+      return undefined;
+    }
 }
