@@ -291,22 +291,25 @@ export default class Tree {
 
     // check how depth the given value in the node
     depth(value) {
-      let node = this.root;
+      // case value must a number
+      if(typeof value != "number") throw new Error('Parameter must a number / int');
+      return this.findDepth(value);
+    }
 
-      let distance = 0;
+    // travel and give back depth value of given parameter
+    findDepth(value, node = this.root, distance = 0) {
+                  
+      // If no value in tree
+      if (node === null) return undefined;
 
-      while (node) {
-        if (value === node.data) return distance;
+      // base case
+      if (value === node.data) return distance;
 
-        // check if value bigger than  current node 
-        if(value > node.data) {
-            node = node.right;
-            distance++;
-        } else {
-            node = node.left;
-            distance++;
-        }
-      }     
-      return undefined;
+      // recursively check if value bigger, go right if smaller, go left.
+      if (value > node.data) {
+        return this.findDepth(value, node.right, distance + 1);
+      } else if (value < node.data) {
+        return this.findDepth(value, node.left, distance + 1);
+      }
     }
 }
