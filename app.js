@@ -23,18 +23,6 @@ export default class Tree {
             
     }
     
-    // method build tree
-    buildTree(arr, start = 0, end = arr.length - 1) {
-      // call the sorted array
-      this.array = this.sortedArray(arr);
-      // edge cases
-      if (start > end) return null;
-    }
-    
-    buildTreeRecursive(arr){
-
-    }
-    
     // method build tree recursively
     buildTreeRecursive(arr, start = 0, end = arr.length - 1) {         
       // base case
@@ -312,4 +300,6 @@ export default class Tree {
         return this.findDepth(value, node.left, distance + 1);
       }
     }
+
+
 }
