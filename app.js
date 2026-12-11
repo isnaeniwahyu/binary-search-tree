@@ -301,5 +301,23 @@ export default class Tree {
       }
     }
 
+    // check if binary tree is balanced
+    isBalanced(node = this.root) {
+      // base case
+      if (node === null) return true;
 
+      let leftHeight = this.findHeight(node.left);
+      let rightHeight = this.findHeight(node.right);
+      
+      let heightDifference = leftHeight - rightHeight;
+      
+      if (Math.abs(heightDifference) > 1)  {
+        return false;
+      } else {
+        return (
+          this.isBalanced(node.left) &&
+          this.isBalanced(node.right)
+        );                  
+      }
+    }
 }
