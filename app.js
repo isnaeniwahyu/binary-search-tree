@@ -54,9 +54,11 @@ export default class Tree {
 
       // if not null
       const queue = new Queue();
-      queue.enqueue(this.root);
-      
 
+      // base case
+      if (this.root === null) return;
+
+      queue.enqueue(this.root);      
       while(!queue.isEmpty()) {
         // take first node from front
         const current = queue.dequeue();
