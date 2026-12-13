@@ -13,6 +13,7 @@ tree.buildTree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
 // tree.insert(5);
 // tree.insert(3);
 tree.insert(7000);
+tree.insert(6500);
 // tree.insert(7500);
 // prettyPrint(tree.root);
 
@@ -50,3 +51,5 @@ prettyPrint(tree.root);
 // console.log(tree.depth("8"));
 
 console.log(tree.isBalanced());
+tree.rebalance();
+prettyPrint(tree.root);

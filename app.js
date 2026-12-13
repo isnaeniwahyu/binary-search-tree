@@ -86,7 +86,20 @@ export default class Tree {
       this.inOrderForEach(callback, node.right);
     }
 
-    // preOrder
+    // inOrderTraversal
+    inOrder(node = this.root, arr = []) {      
+      // base case
+      if (node  === null) return arr;
+
+      // <left> <root> <right>
+      this.inOrder(node.left, arr);
+      arr.push(node.data);
+      this.inOrder(node.right, arr)
+
+      return arr;
+    }
+
+    // preOrder for each
     preOrderForEach(callback, node = this.root) {
       // guard case for callbacks function
       if (typeof callback !== "function") {
@@ -320,4 +333,12 @@ export default class Tree {
         );                  
       }
     }
+
+    // rebalance() tree
+    rebalance() {
+      // old roots
+      let newBalanceTree = this.inOrder();            
+      
+      return this.root = this.buildTree(newBalanceTree);      
+    };
 }
